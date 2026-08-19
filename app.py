@@ -4,8 +4,13 @@ import os
 import io
 from google.cloud import texttospeech, speech
 
-# Set credentials
-os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = "/Users/m/Documents/docs/accs/my-project-1765454705550-eeedf962b5d9.json"
+# Google Cloud credentials come from the environment. Point
+# GOOGLE_APPLICATION_CREDENTIALS at your own service-account JSON before running;
+# hardcoding a path here would only work on one machine.
+if not os.environ.get("GOOGLE_APPLICATION_CREDENTIALS"):
+    raise SystemExit(
+        "Set GOOGLE_APPLICATION_CREDENTIALS to your service-account JSON path first."
+    )
 
 st.title("Una: Conversational Hive PoC")
 
